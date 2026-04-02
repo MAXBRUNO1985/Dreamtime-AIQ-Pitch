@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dreamtime Learning AIQ — School Owner Pitch</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0d1117;
+    --ink-soft: #3a3f4a;
+    --ink-muted: #7a8090;
+    --paper: #faf9f6;
+    --paper-warm: #f3f0e8;
+    --cream: #ede9de;
+    --gold: #c8a84b;
+    --gold-light: #f0e4b8;
+    --teal: #1a6b5a;
+    --teal-light: #e0f2ed;
+    --teal-mid: #2d9e83;
+    --red-accent: #c0392b;
+    --red-light: #fceaea;
+    --blue-deep: #1a3a5c;
+    --blue-light: #e8f0f8;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 17px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: var(--ink);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 80px 10vw;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -120px; right: -120px;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    border: 1px solid rgba(200,168,75,0.15);
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 360px; height: 360px;
+    border-radius: 50%;
+    border: 1px solid rgba(200,168,75,0.08);
+  }
+
+  .hero-eyebrow {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(48px, 7vw, 96px);
+    font-weight: 900;
+    line-height: 1.0;
+    color: #fff;
+    max-width: 800px;
+    margin-bottom: 32px;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-sub {
+    font-size: 20px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.65);
+    max-width: 580px;
+    margin-bottom: 56px;
+    line-height: 1.6;
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--gold);
+    color: var(--ink);
+    font-size: 15px;
+    font-weight: 600;
+    padding: 16px 36px;
+    border-radius: 4px;
+    text-decoration: none;
+    letter-spacing: 0.5px;
+    transition: opacity 0.2s;
+  }
+
+  .hero-cta:hover { opacity: 0.85; }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 40px;
+    left: 10vw;
+    color: rgba(255,255,255,0.3);
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  /* ── SHARED LAYOUT ── */
+  section { padding: 100px 10vw; }
+
+  .section-eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--teal-mid);
+    margin-bottom: 16px;
+  }
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--ink);
+    max-width: 640px;
+    margin-bottom: 20px;
+  }
+
+  .lead {
+    font-size: 19px;
+    font-weight: 300;
+    color: var(--ink-soft);
+    max-width: 620px;
+    margin-bottom: 60px;
+    line-height: 1.7;
+  }
+
+  /* ── PROBLEM SECTION ── */
+  .problem { background: var(--ink); }
+  .problem .section-eyebrow { color: var(--gold); }
+  .problem h2 { color: #fff; }
+  .problem .lead { color: rgba(255,255,255,0.55); }
+
+  .problem-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2px;
+    margin-top: 60px;
+  }
+
+  .problem-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.06);
+    padding: 40px 32px;
+    position: relative;
+    transition: background 0.3s;
+  }
+
+  .problem-card:hover { background: rgba(255,255,255,0.07); }
+
+  .problem-card .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 64px;
+    font-weight: 900;
+    color: rgba(200,168,75,0.15);
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+
+  .problem-card h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 12px;
+  }
+
+  .problem-card p {
+    font-size: 15px;
+    color: rgba(255,255,255,0.45);
+    line-height: 1.6;
+  }
+
+  /* ── PHILOSOPHY / THE SHIFT ── */
+  .shift { background: var(--paper-warm); }
+
+  .shift-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  @media (max-width: 800px) { .shift-inner { grid-template-columns: 1fr; gap: 40px; } }
+
+  .shift-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(22px, 2.5vw, 32px);
+    font-weight: 700;
+    font-style: italic;
+    line-height: 1.4;
+    color: var(--ink);
+    border-left: 3px solid var(--gold);
+    padding-left: 28px;
+    margin-top: 60px;
+  }
+
+  .shift-points { margin-top: 20px; }
+
+  .shift-point {
+    display: flex;
+    gap: 20px;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--cream);
+  }
+
+  .shift-point:last-child { border-bottom: none; }
+
+  .shift-icon {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    border-radius: 50%;
+    background: var(--teal-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px;
+  }
+
+  .shift-icon svg { width: 18px; height: 18px; stroke: var(--teal); fill: none; stroke-width: 2; }
+
+  .shift-point h4 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+
+  .shift-point p { font-size: 15px; color: var(--ink-soft); line-height: 1.6; }
+
+  /* ── FEATURES ── */
+  .features { background: #fff; }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 32px;
+    margin-top: 20px;
+  }
+
+  .feature-card {
+    border: 1px solid var(--cream);
+    border-radius: 12px;
+    padding: 40px 36px;
+    position: relative;
+    transition: transform 0.25s, box-shadow 0.25s;
+    background: #fff;
+  }
+
+  .feature-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.07);
+  }
+
+  .feature-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    background: var(--teal-light);
+    color: var(--teal);
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+  }
+
+  .feature-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 12px;
+    line-height: 1.25;
+  }
+
+  .feature-card p {
+    font-size: 15px;
+    color: var(--ink-soft);
+    line-height: 1.65;
+    margin-bottom: 24px;
+  }
+
+  .feature-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .feature-bullets li {
+    font-size: 14px;
+    color: var(--ink-soft);
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+
+  .feature-bullets li::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    min-width: 6px;
+    border-radius: 50%;
+    background: var(--teal-mid);
+    margin-top: 8px;
+  }
+
+  .feature-card.featured {
+    background: var(--ink);
+    border-color: var(--ink);
+  }
+
+  .feature-card.featured .feature-tag {
+    background: rgba(200,168,75,0.2);
+    color: var(--gold);
+  }
+
+  .feature-card.featured h3 { color: #fff; }
+  .feature-card.featured p { color: rgba(255,255,255,0.55); }
+  .feature-card.featured .feature-bullets li { color: rgba(255,255,255,0.5); }
+  .feature-card.featured .feature-bullets li::before { background: var(--gold); }
+
+  /* ── DASHBOARDS ── */
+  .dashboards { background: var(--paper-warm); }
+
+  .dash-roles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    margin-top: 60px;
+  }
+
+  .dash-role {
+    background: #fff;
+    border-radius: 10px;
+    padding: 32px 28px;
+    border-top: 4px solid;
+  }
+
+  .dash-role:nth-child(1) { border-top-color: var(--blue-deep); }
+  .dash-role:nth-child(2) { border-top-color: var(--teal-mid); }
+  .dash-role:nth-child(3) { border-top-color: var(--gold); }
+  .dash-role:nth-child(4) { border-top-color: var(--red-accent); }
+
+  .dash-role-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 8px;
+  }
+
+  .dash-role h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 16px;
+  }
+
+  .dash-caps {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .dash-caps li {
+    font-size: 14px;
+    color: var(--ink-soft);
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    line-height: 1.4;
+  }
+
+  .dash-caps li span.dot {
+    width: 5px; height: 5px; min-width: 5px;
+    border-radius: 50%;
+    margin-top: 7px;
+  }
+
+  .dash-role:nth-child(1) .dot { background: var(--blue-deep); }
+  .dash-role:nth-child(2) .dot { background: var(--teal-mid); }
+  .dash-role:nth-child(3) .dot { background: var(--gold); }
+  .dash-role:nth-child(4) .dot { background: var(--red-accent); }
+
+  /* ── OUTCOMES BAR ── */
+  .outcomes { background: var(--teal); }
+  .outcomes .section-eyebrow { color: rgba(255,255,255,0.5); }
+  .outcomes h2 { color: #fff; }
+
+  .outcomes-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2px;
+    margin-top: 60px;
+  }
+
+  .stat-block {
+    padding: 48px 32px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.08);
+    text-align: center;
+  }
+
+  .stat-block .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 54px;
+    font-weight: 900;
+    color: #fff;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .stat-block .stat-label {
+    font-size: 14px;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.4;
+  }
+
+  /* ── COMMERCIAL ── */
+  .commercial { background: #fff; }
+
+  .commercial-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 40px;
+    font-size: 15px;
+  }
+
+  .commercial-table thead tr {
+    background: var(--ink);
+    color: #fff;
+  }
+
+  .commercial-table thead th {
+    padding: 16px 20px;
+    text-align: left;
+    font-weight: 500;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+  }
+
+  .commercial-table tbody tr { border-bottom: 1px solid var(--cream); }
+  .commercial-table tbody tr:hover { background: var(--paper-warm); }
+
+  .commercial-table tbody td {
+    padding: 16px 20px;
+    color: var(--ink-soft);
+    vertical-align: top;
+  }
+
+  .commercial-table tbody td:first-child {
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .badge-gold { background: var(--gold-light); color: #7a5a0a; }
+  .badge-teal { background: var(--teal-light); color: var(--teal); }
+
+  /* ── TIMELINE ── */
+  .timeline-section { background: var(--paper-warm); }
+
+  .timeline {
+    position: relative;
+    margin-top: 60px;
+    padding-left: 40px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 12px;
+    top: 0; bottom: 0;
+    width: 1px;
+    background: var(--cream);
+  }
+
+  .tl-item {
+    position: relative;
+    margin-bottom: 48px;
+  }
+
+  .tl-item::before {
+    content: '';
+    position: absolute;
+    left: -35px;
+    top: 6px;
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--gold);
+    border: 2px solid var(--paper-warm);
+  }
+
+  .tl-date {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--teal-mid);
+    margin-bottom: 6px;
+  }
+
+  .tl-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+
+  .tl-desc {
+    font-size: 15px;
+    color: var(--ink-soft);
+    line-height: 1.6;
+    max-width: 560px;
+  }
+
+  /* ── CTA CLOSE ── */
+  .cta-close {
+    background: var(--ink);
+    text-align: center;
+    padding: 120px 10vw;
+  }
+
+  .cta-close h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 5vw, 64px);
+    font-weight: 900;
+    color: #fff;
+    max-width: 800px;
+    margin: 0 auto 24px;
+    line-height: 1.1;
+  }
+
+  .cta-close h2 em { color: var(--gold); font-style: italic; }
+
+  .cta-close p {
+    color: rgba(255,255,255,0.5);
+    font-size: 18px;
+    max-width: 480px;
+    margin: 0 auto 48px;
+    line-height: 1.6;
+  }
+
+  .cta-close a {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--gold);
+    color: var(--ink);
+    font-size: 16px;
+    font-weight: 700;
+    padding: 18px 44px;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+
+  .cta-close a:hover { opacity: 0.85; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 10vw;
+    background: rgba(13,17,23,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .nav-logo span { color: var(--gold); }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: rgba(255,255,255,0.5);
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: #fff; }
+
+  @media (max-width: 600px) { .nav-links { display: none; } }
+
+  /* ── DIVIDER QUOTE ── */
+  .divider-quote {
+    background: var(--gold-light);
+    padding: 70px 10vw;
+    text-align: center;
+  }
+
+  .divider-quote blockquote {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(22px, 3vw, 38px);
+    font-weight: 700;
+    font-style: italic;
+    color: var(--ink);
+    max-width: 760px;
+    margin: 0 auto;
+    line-height: 1.35;
+  }
+
+  .divider-quote cite {
+    display: block;
+    margin-top: 20px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero h1, .hero-eyebrow, .hero-sub, .hero-cta {
+    animation: fadeUp 0.8s ease both;
+  }
+  .hero-eyebrow { animation-delay: 0.1s; }
+  .hero h1 { animation-delay: 0.25s; }
+  .hero-sub { animation-delay: 0.45s; }
+  .hero-cta { animation-delay: 0.65s; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Dreamtime <span>AIQ</span></div>
+  <ul class="nav-links">
+    <li><a href="#features">Features</a></li>
+    <li><a href="#outcomes">Outcomes</a></li>
+    <li><a href="#commercial">Investment</a></li>
+    <li><a href="#timeline">Timeline</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-eyebrow">Dreamtime Learning AIQ &nbsp;·&nbsp; For School Owners</p>
+  <h1>Your school teaches.<br><em>AIQ makes it</em><br>understand.</h1>
+  <p class="hero-sub">The first AI system built into the entire life of a school — from the moment a child enrols, through every lesson, every mood, every misconception.</p>
+  <a href="#features" class="hero-cta">See what's possible ↓</a>
+  <p class="scroll-hint">Scroll to explore</p>
+</section>
+
+<!-- PROBLEM -->
+<section class="problem">
+  <p class="section-eyebrow">The problem today</p>
+  <h2 style="color:#fff;">Every school is flying blind.</h2>
+  <p class="lead">You have hundreds of students. You know almost nothing about them — until it's too late.</p>
+
+  <div class="problem-grid">
+    <div class="problem-card">
+      <div class="num">01</div>
+      <h3>Admission is a single score</h3>
+      <p>One test tells you nothing about how a child thinks, what they fear, or where they'll need support. You only find out six months in.</p>
+    </div>
+    <div class="problem-card">
+      <div class="num">02</div>
+      <h3>Engagement is invisible</h3>
+      <p>Students click through content. Teachers teach. But no one knows if learning is actually happening — until exam results land.</p>
+    </div>
+    <div class="problem-card">
+      <div class="num">03</div>
+      <h3>Wellbeing is guesswork</h3>
+      <p>A struggling student hides it well. By the time a teacher notices, the problem has been silently compounding for weeks.</p>
+    </div>
+    <div class="problem-card">
+      <div class="num">04</div>
+      <h3>AI gives answers, not understanding</h3>
+      <p>Most AI tools just hand students the answer. They never build the thinking skill. Teachers lose insight. Students lose depth.</p>
+    </div>
+    <div class="problem-card">
+      <div class="num">05</div>
+      <h3>Learning gaps arrive months late</h3>
+      <p>Term exams reveal what happened 10 weeks ago. By then, misconceptions are entrenched and remediation costs twice the effort.</p>
+    </div>
+    <div class="problem-card">
+      <div class="num">06</div>
+      <h3>Leaders manage in the dark</h3>
+      <p>You get reports. You get numbers. You don't get intelligence — the living, real-time picture of what's working and what isn't.</p>
+    </div>
+  </div>
+</section>
+
+<!-- DIVIDER QUOTE -->
+<div class="divider-quote">
+  <blockquote>"The next generation of schools won't be defined by how much they teach. They'll be defined by how intelligently they understand and grow learning — every single day."</blockquote>
+  <cite>The Dreamtime AIQ Philosophy</cite>
+</div>
+
+<!-- THE SHIFT -->
+<section class="shift">
+  <p class="section-eyebrow">The AIQ difference</p>
+  <div class="shift-inner">
+    <div>
+      <h2>Intelligence built into every moment.</h2>
+      <p class="lead" style="margin-bottom:0;">AIQ doesn't add AI on top of your school. It weaves understanding through every interaction — from Day 1 to graduation.</p>
+      <blockquote class="shift-quote">"Teachers teach as they always do. AIQ understands everything — silently, continuously, in real time."</blockquote>
+    </div>
+    <div class="shift-points">
+      <div class="shift-point">
+        <div class="shift-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        </div>
+        <div>
+          <h4>Starts at admission, never stops</h4>
+          <p>From the first diagnostic assessment, AIQ begins building each child's learning profile — and keeps enriching it every single day.</p>
+        </div>
+      </div>
+      <div class="shift-point">
+        <div class="shift-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        </div>
+        <div>
+          <h4>Real-time, not retrospective</h4>
+          <p>Problems are flagged within a single session — not weeks later from exam results. Intervention happens before the gap becomes a chasm.</p>
+        </div>
+      </div>
+      <div class="shift-point">
+        <div class="shift-icon">
+          <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <div>
+          <h4>Every stakeholder, one system</h4>
+          <p>School leaders, teachers, parents, and students each see exactly what they need — connected, not siloed, through one unified intelligence layer.</p>
+        </div>
+      </div>
+      <div class="shift-point">
+        <div class="shift-icon">
+          <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <div>
+          <h4>Teaching improves continuously</h4>
+          <p>AIQ shows teachers what to reinforce, what to adjust, where to extend. Professional growth built into every school day — automatically.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+  <p class="section-eyebrow">Core features</p>
+  <h2>Five problems. Five solutions. One unified system.</h2>
+  <p class="lead">Each module solves a real, painful gap in how schools currently operate.</p>
+
+  <div class="features-grid">
+    <!-- P1 -->
+    <div class="feature-card featured">
+      <span class="feature-tag">P1 · Admission</span>
+      <h3>AI Diagnostic Assessment</h3>
+      <p>Replace the one-time score with a living, multi-dimensional Child Learning & Wellbeing Profile — generated the moment a student arrives.</p>
+      <ul class="feature-bullets">
+        <li>Adaptive difficulty adjusts question-by-question in real time</li>
+        <li>Tracks hesitation, skip patterns, and attention span silently</li>
+        <li>Emotional readiness questionnaire (emoji for primary, voice for older)</li>
+        <li>Board-aligned: CBSE, ICSE, state boards</li>
+        <li>Shared instantly with teachers, admins, and parents</li>
+      </ul>
+    </div>
+
+    <!-- P2 -->
+    <div class="feature-card">
+      <span class="feature-tag">P2 · Engagement</span>
+      <h3>Engagement Intelligence Layer</h3>
+      <p>Know not just that a student logged in — but whether they genuinely engaged. Disengagement detected within a single session.</p>
+      <ul class="feature-bullets">
+        <li>Activity monitoring: clicks, scrolls, idle time, completion rate</li>
+        <li>Drop-off analysis flags exactly where students disengage</li>
+        <li>Micro-check questions every 3–5 minutes confirm attention</li>
+        <li>Engagement score per session for every student</li>
+        <li>Teacher heat maps showing class-level weak spots</li>
+      </ul>
+    </div>
+
+    <!-- P3 -->
+    <div class="feature-card">
+      <span class="feature-tag">P3 · Wellbeing</span>
+      <h3>Wellbeing & Emotional Monitoring</h3>
+      <p>The invisible becomes visible. Student emotional health tracked daily — automatically, sensitively, without disrupting learning.</p>
+      <ul class="feature-bullets">
+        <li>Daily mood check-in: emoji for primary, voice journaling for older students</li>
+        <li>AI detects sentiment themes: loneliness, anxiety, peer conflict</li>
+        <li>5-day negative pattern triggers counsellor alert automatically</li>
+        <li>Weekly parent wellbeing summary — gentle, clear, actionable</li>
+        <li>Optional CCTV-based social behaviour insights via third-party</li>
+      </ul>
+    </div>
+
+    <!-- P4 -->
+    <div class="feature-card">
+      <span class="feature-tag">P4 · AI Coach</span>
+      <h3>Socratic AI Learning Coach</h3>
+      <p>An AI tutor that teaches instead of answering. Trained on your curriculum. Guides students to discover understanding, not copy it.</p>
+      <ul class="feature-bullets">
+        <li>Text, voice, and image-based question input</li>
+        <li>Socratic method: hints unlock step by step, never direct answers</li>
+        <li>Guardrails keep it on-curriculum — cannot be derailed</li>
+        <li>Teachers see every interaction log and misconception pattern</li>
+        <li>Scan handwritten worksheets for instant guided feedback</li>
+      </ul>
+    </div>
+
+    <!-- P5 -->
+    <div class="feature-card">
+      <span class="feature-tag">P5 · Intelligence</span>
+      <h3>Live Student Intelligence Dashboard</h3>
+      <p>Replace the 2–3 month wait for exam results with a live concept-level map of every student's mastery, updated every two weeks.</p>
+      <ul class="feature-bullets">
+        <li>AI auto-generates tests at 3 difficulty levels — basic, intermediate, advanced</li>
+        <li>Concept mastery map: not "75% in Maths" but "45% in decimals, 92% in fractions"</li>
+        <li>Error pattern analysis explains <em>why</em> students get answers wrong</li>
+        <li>At-risk students auto-flagged with personalised remediation plans</li>
+        <li>Teachers approve AI plans before they reach students</li>
+      </ul>
+    </div>
+
+    <!-- Scan + Ops -->
+    <div class="feature-card">
+      <span class="feature-tag">P6–P8 · Operations</span>
+      <h3>Scan, Communicate & Integrate</h3>
+      <p>Everything teachers and parents need — without the admin chaos — built into the same platform.</p>
+      <ul class="feature-bullets">
+        <li>Scan answer sheets for AI-assisted correction and feedback</li>
+        <li>Daily classroom updates, journals, and parent announcements</li>
+        <li>Attendance tracking, replacing scattered WhatsApp groups</li>
+        <li>ERP integration: syncs student data, academic records in real time</li>
+        <li>Role-based access across Super Admin, School Admin, Teacher, Parent</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- DASHBOARDS -->
+<section class="dashboards" id="dashboards">
+  <p class="section-eyebrow">Who sees what</p>
+  <h2>Every stakeholder gets the intelligence they need.</h2>
+  <p class="lead">Four layered dashboards. One unified system. Role-based access so everyone sees exactly the right picture — nothing more, nothing less.</p>
+
+  <div class="dash-roles">
+    <div class="dash-role">
+      <p class="dash-role-label">HQ / Network</p>
+      <h4>Super Admin</h4>
+      <ul class="dash-caps">
+        <li><span class="dot"></span>Cross-school performance comparison</li>
+        <li><span class="dot"></span>Network-wide wellbeing trends</li>
+        <li><span class="dot"></span>Subject and grade-level patterns</li>
+        <li><span class="dot"></span>User management and content control</li>
+        <li><span class="dot"></span>System configuration and AI settings</li>
+      </ul>
+    </div>
+    <div class="dash-role">
+      <p class="dash-role-label">Principal / Academic Head</p>
+      <h4>School Admin</h4>
+      <ul class="dash-caps">
+        <li><span class="dot"></span>Class-wise academic performance</li>
+        <li><span class="dot"></span>Teacher-linked student outcomes</li>
+        <li><span class="dot"></span>At-risk student list across subjects</li>
+        <li><span class="dot"></span>Wellbeing overview and counsellor caseload</li>
+        <li><span class="dot"></span>Assessment scheduling and management</li>
+      </ul>
+    </div>
+    <div class="dash-role">
+      <p class="dash-role-label">Class / Subject Teacher</p>
+      <h4>Teacher</h4>
+      <ul class="dash-caps">
+        <li><span class="dot"></span>Concept mastery maps per student</li>
+        <li><span class="dot"></span>Top 5 misconceptions this week</li>
+        <li><span class="dot"></span>AI coach logs and common questions</li>
+        <li><span class="dot"></span>At-risk alerts with re-teaching suggestions</li>
+        <li><span class="dot"></span>Remediation plan review and approval</li>
+      </ul>
+    </div>
+    <div class="dash-role">
+      <p class="dash-role-label">Parent</p>
+      <h4>Parent App</h4>
+      <ul class="dash-caps">
+        <li><span class="dot"></span>Weekly academic and wellbeing summary</li>
+        <li><span class="dot"></span>Child's Learning Profile at a glance</li>
+        <li><span class="dot"></span>Suggested home support — topic by topic</li>
+        <li><span class="dot"></span>Direct messaging with teacher and counsellor</li>
+        <li><span class="dot"></span>Alerts for flags, milestones, and new reports</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- OUTCOMES -->
+<section class="outcomes" id="outcomes">
+  <p class="section-eyebrow">What you gain</p>
+  <h2 style="color:#fff; max-width: 560px;">The numbers that matter to a school owner.</h2>
+
+  <div class="outcomes-stats">
+    <div class="stat-block">
+      <div class="stat-num">Day&nbsp;1</div>
+      <div class="stat-label">Deep student profile available from the moment they join</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-num">2 wks</div>
+      <div class="stat-label">Learning gaps identified vs 2–3 months with traditional exams</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-num">5 days</div>
+      <div class="stat-label">Wellbeing concerns flagged and actioned — not months later</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-num">100K</div>
+      <div class="stat-label">Concurrent users the platform is built and load-tested to serve</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-num">&lt;2s</div>
+      <div class="stat-label">AI and dashboard response time — no lag, no wait</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-num">&gt;95%</div>
+      <div class="stat-label">Accuracy standard for AI assessments and wellbeing detection</div>
+    </div>
+  </div>
+</section>
+
+<!-- COMMERCIAL -->
+<section class="commercial" id="commercial">
+  <p class="section-eyebrow">Investment &amp; delivery</p>
+  <h2>Transparent pricing. Milestone-linked delivery.</h2>
+  <p class="lead">No vague retainers. No surprise invoices. Every payment is tied to a verified, working product milestone.</p>
+
+  <table class="commercial-table">
+    <thead>
+      <tr>
+        <th>Phase</th>
+        <th>Period</th>
+        <th>Monthly Investment</th>
+        <th>Payment Model</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Initial Development <span class="badge badge-gold">Core Build</span></td>
+        <td>April – July 2026</td>
+        <td>₹3,00,000 / month (team)</td>
+        <td>₹2,00,000 disbursed monthly · ₹1,00,000 deferred to M5 delivery</td>
+      </tr>
+      <tr>
+        <td>Extended Development <span class="badge badge-teal">Hardening</span></td>
+        <td>Aug – Sep 2026</td>
+        <td>₹3,00,000 / month (team)</td>
+        <td>Full payout monthly — no tranche split</td>
+      </tr>
+      <tr>
+        <td>Operations Phase</td>
+        <td>Oct 2026 onwards</td>
+        <td>₹2,40,000 / month (team)</td>
+        <td>Full monthly payout</td>
+      </tr>
+      <tr>
+        <td>Equity / ESOP</td>
+        <td>Post M5 delivery</td>
+        <td>Board-approved grant</td>
+        <td>Issued on successful production launch</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div style="margin-top:48px; padding: 36px 40px; background: var(--paper-warm); border-radius: 12px; border-left: 4px solid var(--gold);">
+    <h3 style="font-family: 'Playfair Display', serif; font-size: 20px; margin-bottom: 12px;">Guaranteed protections for Dreamtime.</h3>
+    <p style="font-size: 15px; color: var(--ink-soft); line-height: 1.7; max-width: 680px;">All intellectual property is 100% owned by Dreamtime from day one — code, AI models, data structures, UI. Strict confidentiality survives contract termination indefinitely. All infrastructure uses Dreamtime credentials. 36-month non-compete locks the Service Provider to this vision. No payment released without verified milestone delivery. DPDPA 2023 compliant student data architecture.</p>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section class="timeline-section" id="timeline">
+  <p class="section-eyebrow">Delivery roadmap</p>
+  <h2>From kickoff to launch in 20 weeks.</h2>
+  <p class="lead">Three phases. Five milestones. Every deadline linked to payment.</p>
+
+  <div class="timeline">
+    <div class="tl-item">
+      <p class="tl-date">March 13, 2026 · M0</p>
+      <p class="tl-title">Kickoff</p>
+      <p class="tl-desc">Project initiated. Planning begins. Tech Lead activates AI-assisted development. Team hiring in motion.</p>
+    </div>
+    <div class="tl-item">
+      <p class="tl-date">April 15, 2026 · M1</p>
+      <p class="tl-title">Foundation Complete</p>
+      <p class="tl-desc">Full team onboarded. Designs approved. Working prototype of Diagnostic Assessment. Engagement tracking foundation live. Dashboard shell with role-based access running.</p>
+    </div>
+    <div class="tl-item">
+      <p class="tl-date">May 15, 2026 · M2</p>
+      <p class="tl-title">MVP Internal Demo</p>
+      <p class="tl-desc">All 5 features in working form. All 4 dashboards functional. Internal QA complete. Dreamtime leadership review and sign-off.</p>
+    </div>
+    <div class="tl-item">
+      <p class="tl-date">May 31, 2026 · M3</p>
+      <p class="tl-title">MVP Live at Pilot Schools</p>
+      <p class="tl-desc">2–3 partner schools actively using the platform with real students, teachers, and parents. Feedback loop running.</p>
+    </div>
+    <div class="tl-item">
+      <p class="tl-date">July 15, 2026 · M4</p>
+      <p class="tl-title">Feature Complete</p>
+      <p class="tl-desc">All deferred features built — voice + image AI coach, remediation pathways, multi-board support, push notifications, parent-teacher messaging. Load-tested. App Store ready.</p>
+    </div>
+    <div class="tl-item">
+      <p class="tl-date">July 31, 2026 · M5</p>
+      <p class="tl-title">Production Launch</p>
+      <p class="tl-desc">App live on Google Play and Apple App Store. Platform scaled and verified for 100,000 concurrent users. Monitoring live. School onboarding kit ready. Deferred payments and ESOP grant triggered.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TECH STACK CALLOUT -->
+<section style="background: #fff; padding: 80px 10vw;">
+  <p class="section-eyebrow">Under the hood</p>
+  <h2>Built on proven technology. Scaled for the future.</h2>
+  <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: 20px; margin-top:48px;">
+    <div style="padding:28px 24px; background:var(--paper-warm); border-radius:10px;">
+      <p style="font-size:12px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--ink-muted); margin-bottom:8px;">Mobile App</p>
+      <p style="font-size:18px; font-weight:600; color:var(--ink); margin-bottom:6px;">Flutter (Dart)</p>
+      <p style="font-size:14px; color:var(--ink-soft);">Single codebase for Android + iOS</p>
+    </div>
+    <div style="padding:28px 24px; background:var(--paper-warm); border-radius:10px;">
+      <p style="font-size:12px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--ink-muted); margin-bottom:8px;">Dashboards</p>
+      <p style="font-size:18px; font-weight:600; color:var(--ink); margin-bottom:6px;">React / Next.js</p>
+      <p style="font-size:14px; color:var(--ink-soft);">Fast, responsive web dashboards</p>
+    </div>
+    <div style="padding:28px 24px; background:var(--paper-warm); border-radius:10px;">
+      <p style="font-size:12px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--ink-muted); margin-bottom:8px;">Database</p>
+      <p style="font-size:18px; font-weight:600; color:var(--ink); margin-bottom:6px;">MongoDB</p>
+      <p style="font-size:14px; color:var(--ink-soft);">Schema-flexible as features evolve</p>
+    </div>
+    <div style="padding:28px 24px; background:var(--paper-warm); border-radius:10px;">
+      <p style="font-size:12px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--ink-muted); margin-bottom:8px;">AI Services</p>
+      <p style="font-size:18px; font-weight:600; color:var(--ink); margin-bottom:6px;">Cloud LLMs + Custom</p>
+      <p style="font-size:14px; color:var(--ink-soft);">Socratic coaching, sentiment, adaptive assessment</p>
+    </div>
+    <div style="padding:28px 24px; background:var(--paper-warm); border-radius:10px;">
+      <p style="font-size:12px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--ink-muted); margin-bottom:8px;">Infrastructure</p>
+      <p style="font-size:18px; font-weight:600; color:var(--ink); margin-bottom:6px;">AWS / GCP</p>
+      <p style="font-size:14px; color:var(--ink-soft);">Scalable for 100K concurrent users</p>
+    </div>
+    <div style="padding:28px 24px; background:var(--paper-warm); border-radius:10px;">
+      <p style="font-size:12px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--ink-muted); margin-bottom:8px;">Compliance</p>
+      <p style="font-size:18px; font-weight:600; color:var(--ink); margin-bottom:6px;">DPDPA 2023</p>
+      <p style="font-size:14px; color:var(--ink-soft);">Verifiable parental consent architecture built in</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA CLOSE -->
+<div class="cta-close">
+  <h2>Your school, <em>finally understood.</em></h2>
+  <p>Dreamtime AIQ starts learning from Day 1, supports every student every day, and continuously improves how your school teaches.</p>
+  <a href="mailto:lina@dreamtimelearning.com">Book a conversation with Lina →</a>
+  <p style="margin-top: 28px; font-size:14px; color:rgba(255,255,255,0.25);">Dreamtime Learning Private Limited &nbsp;·&nbsp; Mumbai, India &nbsp;·&nbsp; www.dreamtimelearning.com</p>
+</div>
+
+</body>
+</html>
